@@ -148,7 +148,13 @@ async function sendMessage() {
       throw new Error(err.error?.message || err.error || `HTTP ${res.status}`);
     }
 
-    const data = await res.json();
+        const data = await res.json();
+    
+    // Если Google вернул ошибку, показываем её
+    if (data.error) {
+      throw new Error(data.error.message || JSON.stringify(data.error));
+    }
+
     const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Пустой ответ от нейросети.';
     
     // Убираем анимацию загрузки и выводим ответ
