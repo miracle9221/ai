@@ -1,4 +1,4 @@
-// Адрес вашего нового Worker (из скриншота)
+// Адрес вашего нового Worker
 const WORKER_URL = "https://gemini.arovir666.workers.dev"; 
 
 // Функция для отправки сообщения
@@ -19,14 +19,13 @@ async function sendMessageToAI(userMessage) {
     // Проверяем, не вернул ли Worker ошибку
     if (data.error) {
       console.error("Ошибка от Worker:", data.error);
-      // Здесь можно вывести ошибку на экран
       return "Ошибка: " + data.error;
     }
 
     // data.reply содержит текст ответа от нейросети
     console.log("Ответ ИИ:", data.reply);
     
-    // Возвращаем текст, чтобы вы могли вставить его в HTML
+    // Возвращаем текст
     return data.reply;
     
   } catch (error) {
